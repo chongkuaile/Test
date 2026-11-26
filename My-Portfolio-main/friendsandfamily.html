@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Carlos Blanca | Family and Friends</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.bar { padding: clamp(0.6rem, 1.8vh, 1.35rem) 0; flex-shrink: 0; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.brand-logo {
+  width: clamp(2rem, 3.8vh, 2.4rem);
+  height: clamp(2rem, 3.8vh, 2.4rem);
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(140, 74, 39, 0.25));
+}
+footer { padding: clamp(0.45rem, 1.4vh, 1rem); font-size: clamp(0.72rem, 1.45vh, 0.85rem); flex-shrink: 0; }
+
+/* the photos reach the sides on this page, so the circuit lines and symbols stay hidden */
+.trace, .glyph { display: none !important; }
+
+/* Layout: a title row, then tall portrait boxes for mother and father and wide boxes for siblings and friends; every photo is shown whole, never stretched or cropped */
+.ff {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.8vh, 1.4rem);
+  width: calc(100% - 7rem);
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: clamp(0.4rem, 1.4vh, 1.25rem) 0;
+  /* photos are never cropped or stretched: each one is shown whole inside its frame */
+  --ff-fit: contain;
+  --ff-focus: 50%;
+}
+.ff-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+}
+.ff-eyebrow {
+  display: block;
+  margin-bottom: 0.2rem;
+  font: 500 clamp(0.8rem, 1.7vh, 1rem) var(--mono);
+  color: var(--signal);
+}
+.ff-top h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5.4vh, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+.ff-top h1 span {
+  background: linear-gradient(100deg, #F2D3B0, #D48A4C);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.ff-top p {
+  margin: 0;
+  font-size: clamp(1rem, 2.3vh, 1.35rem);
+  color: var(--muted);
+}
+
+/* the wrapper measures the space left on the screen; the gallery sizes its boxes from it */
+.ff-gwrap {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+}
+.ff-gallery {
+  --gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  --cap: calc(clamp(1.05rem, 2.5vh, 1.5rem) * 1.25 + clamp(0.5rem, 1.3vh, 0.9rem));
+  --pw: min(calc((100cqh - var(--cap)) * 0.75), 29cqw);                 /* portrait box width (3:4) */
+  --lw: min(calc(((100cqh - var(--gap)) / 2 - var(--cap)) * 1.7778), 42cqw); /* wide box width (16:9) */
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  grid-template-columns: var(--pw) var(--pw) var(--lw);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  justify-content: center;
+  gap: var(--gap);
+}
+.ff-card:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+.ff-card:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+.ff-card:nth-child(3) { grid-column: 3; grid-row: 1; }
+.ff-card:nth-child(4) { grid-column: 3; grid-row: 2; }
+.ff-card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.3vh, 0.9rem);
+  min-height: 0;
+  margin: 0;
+  animation: fade-up 0.7s ease backwards;
+}
+.ff-card:nth-child(1) { animation-delay: 0.1s; }
+.ff-card:nth-child(2) { animation-delay: 0.2s; }
+.ff-card:nth-child(3) { animation-delay: 0.3s; }
+.ff-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* the frame shows the file name until the photo is added */
+.ff-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(212, 138, 76, 0.06);
+  border: 2px dashed var(--line);
+  border-radius: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ff-ph {
+  position: relative;
+  z-index: 1;
+  font: 500 clamp(0.8rem, 1.7vh, 1rem) var(--mono);
+  color: var(--accent);
+}
+/* soft blurred copy of the photo behind it, so the sides never look empty */
+.ff-frame::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background: var(--src) center / cover no-repeat;
+  filter: blur(22px) saturate(1.15) brightness(0.9);
+}
+.ff-frame img {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--ff-fit);
+  object-position: 50% var(--ff-focus);
+}
+.ff-frame:has(img) {
+  background: #1B130E;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 40px -24px rgba(140, 74, 39, 0.55);
+}
+.ff-card:hover .ff-frame {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 46px -24px rgba(140, 74, 39, 0.7);
+}
+
+/* captions: edit the text in the HTML */
+.ff-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(1.05rem, 2.5vh, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ff-card figcaption::before {
+  content: "//";
+  font: 500 0.85em var(--mono);
+  color: var(--signal);
+}
+
+/* phones and tall windows: mother and father on top, siblings and friends underneath */
+@media (max-width: 819px), (max-aspect-ratio: 1/1) {
+  .ff-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr);
+    justify-content: stretch;
+  }
+  .ff-card:nth-child(n) { grid-column: auto; grid-row: auto; }
+}
+@media (max-width: 819px) {
+  .ff { width: min(1080px, 100% - 2rem); gap: clamp(0.4rem, 1.3dvh, 0.9rem); }
+  .ff-top h1 { font-size: clamp(1.5rem, 4dvh, 2.1rem); }
+  .ff-top p { font-size: clamp(0.8rem, 1.8dvh, 1rem); }
+  .ff-gallery { gap: 0.7rem; }
+  .ff-frame { border-radius: 14px; }
+  .ff-card figcaption { font-size: clamp(0.85rem, 1.9dvh, 1.05rem); }
+}
+/* very short screens: let the page scroll instead of squeezing the photos */
+@media (max-height: 520px) {
+  html, body { height: auto; max-height: none; overflow: auto; }
+  .ff-gwrap { min-height: 26rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-card { animation: none; }
+  .ff-frame { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<a class="brand" href="index.html"><img class="brand-logo" src="images/UC_Official_Seal.png" alt="UC Logo"><span>carlos<span>_</span></span></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="personal-information.html">Personal Information</a><a href="achievements.html">Achievements</a><a href="friendsandfamily.html" aria-current="page">Family &amp; Friends</a></nav>
+</header>
+
+<main id="main" class="ff">
+<div class="ff-top">
+<div>
+<span class="ff-eyebrow">&lt;people /&gt;</span>
+<h1><span>Family</span> and Friends</h1>
+</div>
+<p>The people who matter most to me.</p>
+</div>
+
+<div class="ff-gwrap"><div class="ff-gallery">
+<!-- Each card: the photo file goes in the images folder with the name shown. Edit the caption text under each photo. -->
+<figure class="ff-card">
+<div class="ff-frame" style="--src:url('images/mother.jpg')"><span class="ff-ph">images/mother.jpg</span><img src="images/mother.jpg" alt="Mom visiting me" onerror="this.remove()"></div>
+<!-- Edit this caption -->
+<figcaption>Mom visiting me</figcaption>
+</figure>
+<figure class="ff-card">
+<div class="ff-frame" style="--src:url('images/father.jpg')"><span class="ff-ph">images/father.jpg</span><img src="images/father.jpg" alt="Dad visiting me" onerror="this.remove()"></div>
+<!-- Edit this caption -->
+<figcaption>Dad visiting me</figcaption>
+</figure>
+<figure class="ff-card">
+<div class="ff-frame" style="--src:url('images/sibling.jpg')"><span class="ff-ph">images/sibling.jpg</span><img src="images/sibling.jpg" alt="Night out with my kuya" onerror="this.remove()"></div>
+<!-- Edit this caption -->
+<figcaption>Night out with my kuya</figcaption>
+</figure>
+<figure class="ff-card">
+<div class="ff-frame" style="--src:url('images/friends.jpg')"><span class="ff-ph">images/friends.jpg</span><img src="images/friends.jpg" alt="Hallway mirror check" onerror="this.remove()"></div>
+<!-- Edit this caption -->
+<figcaption>Hallway mirror check</figcaption>
+</figure>
+</div>
+</div>
+</main>
+
+<footer>&copy; 2026 Carlos Blanca. Template by <a href="https://templatesjungle.com/">TemplatesJungle</a>.</footer>
+<script src="script.js"></script>
+</body>
+</html>
