@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carlos Blanca | Achievements</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.brand-logo {
+  width: clamp(2.6rem, 6.2vh, 3.6rem);
+  height: clamp(2.6rem, 6.2vh, 3.6rem);
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(140, 74, 39, 0.25));
+}
+/* content reaches the sides on this page, so the circuit lines and symbols stay hidden */
+.trace, .glyph {
+  display: none !important;
+}
+
+/* Page: a slim title row, then three school columns that fill the rest of the screen */
+.ac {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.5rem, 1.6vh, 1rem);
+  width: calc(100% - 7rem);
+  max-width: 2000px;
+  margin: 0 auto;
+  padding: clamp(.4rem, 1.6vh, 1.25rem) 0;
+}
+.ac-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem 1.25rem;
+}
+.ac-eyebrow {
+  font: 400 .85rem var(--mono);
+  color: var(--signal);
+}
+.ac-top h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3.4vh, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  font-weight: 600;
+  background: linear-gradient(120deg, #D48A4C 0%, #8C4A27 55%, #E6A96B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.ac-top p {
+  margin: 0;
+  font-size: .95rem;
+  color: var(--muted);
+}
+.ac-cols {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(.75rem, 1.2vw, 1.25rem);
+}
+
+/* One panel per school */
+.ac-school {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  padding: .8rem;
+  background: rgba(24, 17, 13, .82);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px -20px rgba(140, 74, 39, .45);
+}
+.ac-sh {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.ac-sp {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  font: 500 .7rem var(--mono);
+  color: var(--accent);
+  background: #18110D;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.ac-sp img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ac-sh h2 {
+  margin: 0;
+  font-size: clamp(.95rem, 2vh, 1.1rem);
+  line-height: 1.25;
+  font-weight: 600;
+}
+.ac-sh small {
+  display: block;
+  font: 400 .78rem var(--mono);
+  color: var(--accent);
+}
+
+/* Pictures fill whatever height is left, uncropped */
+.ac-tiles {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: .65rem;
+}
+.ac-tiles.g3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ac-tiles figure {
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgba(26, 18, 14, .92);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px -14px rgba(140, 74, 39, .4);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.ac-tiles figure:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 138, 76, .6);
+  box-shadow: 0 14px 28px -14px rgba(140, 74, 39, .6);
+}
+.ac-open {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  padding: .35rem;
+  cursor: zoom-in;
+}
+.ac-open img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* strips pure black cutout backgrounds from certificate photos ("photo" skips it) */
+.ac-tiles figure:not(.photo) img,
+.ac-lb img:not(.photo) {
+  filter: url(#remove-black-bg);
+}
+.ac-tiles figcaption {
+  padding: .3rem .55rem;
+  line-height: 1.25;
+  text-wrap: balance;
+  border-top: 1px solid var(--line);
+}
+.ac-tiles figcaption b {
+  display: block;
+  font: 500 clamp(.68rem, 1.45vh, .8rem)/1.25 var(--mono);
+}
+.ac-tiles figcaption small {
+  display: block;
+  font: 400 clamp(.62rem, 1.3vh, .72rem)/1.25 var(--mono);
+  color: var(--accent);
+}
+
+/* Picture viewer: pinned to the full screen, picture centered */
+.ac-lb {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.ac-lb[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+}
+.ac-lb::backdrop {
+  background: rgba(10, 7, 5, .55);
+  backdrop-filter: blur(8px);
+}
+.ac-lb img {
+  display: block;
+  align-self: center;
+  margin: 0 auto;
+  width: auto;
+  height: auto;
+  max-width: min(90vw, 1100px);
+  max-height: 78dvh;
+  object-fit: contain;
+  padding: .5rem;
+  background: rgba(22, 16, 12, .97);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -20px rgba(6, 4, 2, .6);
+}
+.lb-cap {
+  margin: 0;
+  max-width: 90vw;
+  padding: .35rem 1rem;
+  text-align: center;
+  font: 400 .9rem var(--mono);
+  background: rgba(22, 16, 12, .97);
+  border-radius: 999px;
+}
+.lb-x, .lb-n {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: linear-gradient(#18110D, #18110D) padding-box,
+              linear-gradient(120deg, #D48A4C 0%, #8C4A27 55%, #E6A96B 100%) border-box;
+}
+.lb-x {
+  top: 1.25rem;
+  right: 1.25rem;
+  padding: .45rem 1.1rem;
+  border-radius: 999px;
+}
+.lb-n {
+  top: 50%;
+  width: 3rem;
+  height: 3rem;
+  margin-top: -1.5rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  border-radius: 50%;
+}
+.prev { left: 1.25rem; }
+.next { right: 1.25rem; }
+
+/* Desktop: lock to one screen, no scrolling */
+@media (min-width: 1100px) {
+  html, body {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+  .bar {
+    padding: clamp(0.6rem, 1.8vh, 1.35rem) 0;
+    flex-shrink: 0;
+  }
+  footer {
+    padding: clamp(0.45rem, 1.4vh, 1rem);
+    font-size: clamp(0.72rem, 1.45vh, 0.85rem);
+    flex-shrink: 0;
+  }
+  .ac {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+/* Narrower screens: stack the schools and let the page scroll */
+@media (max-width: 1099px) {
+  .ac {
+    width: min(1280px, 100% - 2rem);
+    padding-bottom: 2rem;
+  }
+  .ac-cols {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .ac-tiles, .ac-tiles.g3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+  .ac-open {
+    flex: none;
+    aspect-ratio: 4 / 3;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wide">
+<a class="brand" href="index.html"><img class="brand-logo" src="images/UC_Official_Seal.png" alt="UC Logo"><span>carlos<span>_</span></span></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="personal-information.html">Personal Information</a><a href="achievements.html" aria-current="page">Achievements</a><a href="friendsandfamily.html">Family &amp; Friends</a></nav>
+</header>
+
+<main id="main" class="ac">
+  <div class="ac-top">
+    <span class="ac-eyebrow">&lt;achievements /&gt;</span>
+    <h1>My Achievements</h1>
+    <p>Awards, grades, and activities, each with its supporting proof. Click any picture to enlarge it.</p>
+  </div>
+
+  <div class="ac-cols">
+
+    <!-- Elementary -->
+    <section class="ac-school" aria-labelledby="elem-h">
+      <div class="ac-sh">
+        <span class="ac-sp"><img src="images/elementary.jpg" alt="" onerror="this.style.display='none';this.parentElement.textContent='BM'"></span>
+        <div><h2 id="elem-h">Bettbien Montessori</h2><small>Elementary · San Jose City, Nueva Ecija</small></div>
+      </div>
+      <div class="ac-tiles">
+        <figure class="photo"><a class="ac-open" href="images/elemcard.jpg" target="_blank" rel="noopener"><img src="images/elemcard.jpg" alt="Elementary report card showing quarterly grades, attendance, and work habits"></a><figcaption><b>Elementary Report Card</b><small>Academic Performance</small></figcaption></figure>
+        <figure class="photo"><a class="ac-open" href="images/elem.jpg" target="_blank" rel="noopener"><img src="images/elem.jpg" alt="Bettbien Montessori Sibika Honor Card, Yellow Recognition, Grade 4, April 2018"></a><figcaption><b>Sibika Honor Card, Yellow Recognition (Grade 4)</b><small>Achievements</small></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Junior High School -->
+    <section class="ac-school" aria-labelledby="jhs-h">
+      <div class="ac-sh">
+        <span class="ac-sp"><img src="images/junior.jpg" alt="" onerror="this.style.display='none';this.parentElement.textContent='JHS'"></span>
+        <div><h2 id="jhs-h">San Jose City National High School</h2><small>Junior High School · San Jose City, Nueva Ecija</small></div>
+      </div>
+      <div class="ac-tiles">
+        <figure class="photo"><a class="ac-open" href="images/g10.jpg" target="_blank" rel="noopener"><img src="images/g10.jpg" alt="Katunayan, the Junior High School completion certificate"></a><figcaption><b>Katunayan, Junior High School</b><small>Completion</small></figcaption></figure>
+        <figure class="photo"><a class="ac-open" href="images/honorsjunior.jpg" target="_blank" rel="noopener"><img src="images/honorsjunior.jpg" alt="Four Grade 10 certificates: Academic Excellence with honors for the first, second and third quarters, and a Certificate of Commendation for Perfect Attendance in the third quarter"></a><figcaption><b>Grade 10 Academic Excellence and Perfect Attendance</b><small>Honors and Awards</small></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Senior High School -->
+    <section class="ac-school" aria-labelledby="shs-h">
+      <div class="ac-sh">
+        <span class="ac-sp"><img src="images/schoolprofile.png" alt="" onerror="this.style.display='none';this.parentElement.textContent='SJCNHS'"></span>
+        <div><h2 id="shs-h">San Jose City National High School</h2><small>Senior High School · San Jose City, Nueva Ecija</small></div>
+      </div>
+      <div class="ac-tiles g3">
+        <figure><a class="ac-open" href="images/conduct.jpg" target="_blank" rel="noopener"><img src="images/conduct.jpg" alt="Conduct Awardee Certificate"></a><figcaption><b>Conduct Awardee</b><small>Achievements</small></figcaption></figure>
+        <figure><a class="ac-open" href="images/attendance.jpg" target="_blank" rel="noopener"><img src="images/attendance.jpg" alt="Perfect Attendance Award certificate"></a><figcaption><b>Perfect Attendance Award</b><small>Achievements</small></figcaption></figure>
+        <figure><a class="ac-open" href="images/honors.png" target="_blank" rel="noopener"><img src="images/honors.png" alt="With Honors and With High Honors Certificates"></a><figcaption><b>Academic Honors</b><small>Academic Performance</small></figcaption></figure>
+        <figure><a class="ac-open" href="images/IMG_20261112_222942.png" target="_blank" rel="noopener"><img src="images/IMG_20261112_222942.png" alt="Report of Grades"></a><figcaption><b>Report of Grades</b><small>Academic Performance</small></figcaption></figure>
+        <figure><a class="ac-open" href="images/IMG_20261112_222912.png" target="_blank" rel="noopener"><img src="images/IMG_20261112_222912.png" alt="Grade 12 SF9 Record"></a><figcaption><b>Grade 12 SF9 Record</b><small>Academic Performance</small></figcaption></figure>
+        <figure><a class="ac-open" href="images/quizbee.png" target="_blank" rel="noopener"><img src="images/quizbee.png" alt="Champion in the Grade 12 United Nations Quiz Bee"></a><figcaption><b>UN Quiz Bee Champion</b><small>Extracurricular Activities</small></figcaption></figure>
+        <figure><a class="ac-open" href="images/quizbee2.jpg" target="_blank" rel="noopener"><img src="images/quizbee2.jpg" alt="UN Quiz Bee"></a><figcaption><b>UN Quiz Bee</b><small>Extracurricular Activities</small></figcaption></figure>
+        <figure><a class="ac-open" href="images/workimmersion.png" target="_blank" rel="noopener"><img src="images/workimmersion.png" alt="80-Hours Work Immersion Certificate of Completion at Heart of Jesus Hospital"></a><figcaption><b>Work Immersion</b><small>Co-curricular Activities</small></figcaption></figure>
+        <figure class="photo"><a class="ac-open" href="images/hoj.jpg" target="_blank" rel="noopener"><img src="images/hoj.jpg" alt="Heart of Jesus Hospital immersion"></a><figcaption><b>Heart of Jesus Hospital Immersion</b><small>Co-curricular Activities</small></figcaption></figure>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Picture viewer: click any picture to enlarge it, then use the arrows or the left and right keys -->
+<dialog id="lb" class="ac-lb" aria-label="Picture viewer">
+  <button type="button" class="lb-x">Close</button>
+  <button type="button" class="lb-n prev" aria-label="Previous picture">&lsaquo;</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+  <button type="button" class="lb-n next" aria-label="Next picture">&rsaquo;</button>
+</dialog>
+
+<!-- Automatically strips pure black cutout backgrounds from certificate photos -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+  <filter id="remove-black-bg" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="
+      1 0 0 0 0
+      0 1 0 0 0
+      0 0 1 0 0
+      12 12 12 -1.2 0" />
+  </filter>
+</svg>
+
+<footer>&copy; 2026 Carlos Blanca. Template by <a href="https://templatesjungle.com/">TemplatesJungle</a>.</footer>
+<script src="script.js"></script>
+<script>
+// Picture viewer: arrows step through every picture on the page, across all three schools
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb-cap');
+const list = [...document.querySelectorAll('.ac-open')];
+let cur = 0;
+const show = i => {
+  cur = (i + list.length) % list.length;
+  const a = list[cur], fig = a.closest('figure');
+  lbImg.src = a.href; lbImg.alt = a.querySelector('img').alt;
+  lbImg.classList.toggle('photo', fig.classList.contains('photo'));
+  lbCap.textContent = fig.querySelector('b').textContent + ' (' + fig.querySelector('small').textContent + ') ' + (cur + 1) + ' of ' + list.length;
+};
+list.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); lb.showModal(); show(i); }));
+lb.querySelector('.prev').addEventListener('click', () => show(cur - 1));
+lb.querySelector('.next').addEventListener('click', () => show(cur + 1));
+lb.querySelector('.lb-x').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+</script>
+</body>
+</html>
